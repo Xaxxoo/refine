@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+- Improve README project description
+
 ### Added
 - Dockerfile and Railway deployment config
 - S3-compatible storage for file uploads
