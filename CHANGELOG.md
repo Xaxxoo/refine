@@ -7,6 +7,9 @@ All notable changes to this project will be documented in this file.
 ### Changed
 - Improve README project description
 
+### Security
+- Restrict CORS to configured frontend origins only
+
 ### Added
 - Dockerfile and Railway deployment config
 - S3-compatible storage for file uploads
