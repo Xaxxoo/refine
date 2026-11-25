@@ -32,5 +32,7 @@ JWT_SECRET=your-secret-key
 OLLAMA_URL=http://localhost:11434
 S3_BUCKET=your-bucket
 S3_REGION=your-region
+RESEND_API_KEY=your-resend-key
+FRONTEND_URL=http://localhost:3000
 ```
 
