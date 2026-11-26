@@ -21,31 +21,31 @@ export class NotificationsController {
 
   @Get()
   getNotifications(
-    @CurrentUser("sub") userId: string,
+    @CurrentUser() user: { userId: string },
     @Query() query: NotificationsQueryDto,
   ) {
     return this.notificationsService.getNotifications(
-      userId,
+      user.userId,
       query.limit,
       query.offset,
     );
   }
 
   @Get("unread-count")
-  getUnreadCount(@CurrentUser("sub") userId: string) {
-    return this.notificationsService.getUnreadCount(userId);
+  getUnreadCount(@CurrentUser() user: { userId: string }) {
+    return this.notificationsService.getUnreadCount(user.userId);
   }
 
   @Patch(":id/read")
   markAsRead(
-    @CurrentUser("sub") userId: string,
+    @CurrentUser() user: { userId: string },
     @Param("id") id: string,
   ) {
-    return this.notificationsService.markAsRead(userId, id);
+    return this.notificationsService.markAsRead(user.userId, id);
   }
 
   @Post("read-all")
-  markAllAsRead(@CurrentUser("sub") userId: string) {
-    return this.notificationsService.markAllAsRead(userId);
+  markAllAsRead(@CurrentUser() user: { userId: string }) {
+    return this.notificationsService.markAllAsRead(user.userId);
   }
 }

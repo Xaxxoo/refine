@@ -36,17 +36,17 @@ export class MatchingController {
 
   @Get("discover")
   discoverCompatible(
-    @CurrentUser("sub") userId: string,
+    @CurrentUser() user: { userId: string },
     @Query() query: DiscoverCompatibleQueryDto,
   ) {
-    return this.matchingService.discoverCompatible(userId, query.limit, query.offset);
+    return this.matchingService.discoverCompatible(user.userId, query.limit, query.offset);
   }
 
   @Get("explanation/:candidateId")
   getExplanation(
-    @CurrentUser("sub") userId: string,
+    @CurrentUser() user: { userId: string },
     @Param("candidateId") candidateId: string,
   ) {
-    return this.matchingService.getOrGenerateExplanation(userId, candidateId);
+    return this.matchingService.getOrGenerateExplanation(user.userId, candidateId);
   }
 }

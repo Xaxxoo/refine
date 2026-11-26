@@ -40,10 +40,10 @@ export class AdminController {
   @Post("reports/:id/review")
   reviewReport(
     @Param("id") id: string,
-    @CurrentUser("sub") adminId: string,
+    @CurrentUser() user: { userId: string },
     @Body() dto: ReviewReportDto,
   ) {
-    return this.adminService.reviewReport(id, adminId, dto);
+    return this.adminService.reviewReport(id, user.userId, dto);
   }
 
   @Get("users")
