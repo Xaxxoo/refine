@@ -15,7 +15,15 @@ import { UsersService } from "../users/users.service";
 import { SwipesService } from "../swipes/swipes.service";
 import { NotificationsService } from "../notifications/notifications.service";
 
-@WebSocketGateway({ namespace: "/chat", cors: { origin: "*" } })
+@WebSocketGateway({
+  namespace: "/chat",
+  cors: {
+    origin: process.env.CORS_ORIGIN
+      ? process.env.CORS_ORIGIN.split(",").map((o) => o.trim())
+      : "http://localhost:3000",
+    credentials: true,
+  },
+})
 export class MessagesGateway
   implements OnGatewayConnection, OnGatewayDisconnect
 {
