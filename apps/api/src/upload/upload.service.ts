@@ -8,6 +8,7 @@ import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
 import { User } from "../users/entities/user.entity";
 import { UserPhoto } from "./entities/user-photo.entity";
+import { StorageService } from "./storage.service";
 
 const MAX_PHOTOS = 6;
 
@@ -18,12 +19,13 @@ export class UploadService {
     private readonly usersRepository: Repository<User>,
     @InjectRepository(UserPhoto)
     private readonly photosRepository: Repository<UserPhoto>,
+    private readonly storageService: StorageService,
   ) {}
 
   async updateAvatar(
     userId: string,
     requesterId: string,
-    filename: string,
+    file: Express.Multer.File,
   ): Promise<User> {
     if (userId !== requesterId) {
       throw new ForbiddenException("You can only update your own avatar");
@@ -34,14 +36,15 @@ export class UploadService {
       throw new NotFoundException("User not found");
     }
 
-    user.avatarUrl = `/uploads/${filename}`;
+    const result = await this.storageService.upload(file);
+    user.avatarUrl = result.url;
     return this.usersRepository.save(user);
   }
 
   async addPhoto(
     userId: string,
     requesterId: string,
-    filename: string,
+    file: Express.Multer.File,
   ): Promise<UserPhoto> {
     if (userId !== requesterId) {
       throw new ForbiddenException("You can only add photos to your own profile");
@@ -52,9 +55,10 @@ export class UploadService {
       throw new BadRequestException(`Maximum of ${MAX_PHOTOS} photos allowed`);
     }
 
+    const result = await this.storageService.upload(file);
     const photo = this.photosRepository.create({
       userId,
-      url: `/uploads/${filename}`,
+      url: result.url,
       position: existing,
     });
     return this.photosRepository.save(photo);

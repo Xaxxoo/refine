@@ -34,7 +34,7 @@ export class UploadController {
     if (!file) {
       throw new BadRequestException("File is required");
     }
-    return this.uploadService.updateAvatar(id, user.userId, file.filename);
+    return this.uploadService.updateAvatar(id, user.userId, file);
   }
 
   @UseGuards(JwtAuthGuard)
@@ -49,7 +49,7 @@ export class UploadController {
     if (!file) {
       throw new BadRequestException("File is required");
     }
-    return this.uploadService.addPhoto(id, user.userId, file.filename);
+    return this.uploadService.addPhoto(id, user.userId, file);
   }
 
   @Get(":id/photos")
