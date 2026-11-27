@@ -1,0 +1,321 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Fonts */
+  --font-heading: var(--font-instrument-serif);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* shadcn compatibility */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Lamplight color tokens */
+  --color-lamp-bg: var(--lamp-bg);
+  --color-lamp-surface-1: var(--lamp-surface-1);
+  --color-lamp-surface-2: var(--lamp-surface-2);
+  --color-lamp-surface-3: var(--lamp-surface-3);
+  --color-lamp-line: var(--lamp-line);
+  --color-lamp-line-strong: var(--lamp-line-strong);
+  --color-lamp-text: var(--lamp-text);
+  --color-lamp-text-2: var(--lamp-text-2);
+  --color-lamp-text-3: var(--lamp-text-3);
+  --color-lamp-ember: var(--lamp-ember);
+  --color-lamp-ember-hi: var(--lamp-ember-hi);
+  --color-lamp-ember-wash: var(--lamp-ember-wash);
+  --color-lamp-harmattan: var(--lamp-harmattan);
+  --color-lamp-adire: var(--lamp-adire);
+  --color-lamp-sage: var(--lamp-sage);
+  --color-lamp-hibiscus: var(--lamp-hibiscus);
+
+  /* Radii */
+  --radius-chip: 999px;
+  --radius-input: 20px;
+  --radius-card: 28px;
+  --radius-sheet: 32px;
+  --radius-photo-thumb: 14px;
+  --radius-button: 999px;
+  --radius-tooltip: 10px;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Spacing (4pt base) */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-12: 48px;
+  --spacing-18: 72px;
+}
+
+/* ——— Lamplight Dark (default) ——— */
+:root {
+  --lamp-bg: #0B0A09;
+  --lamp-surface-1: #12100E;
+  --lamp-surface-2: #1A1714;
+  --lamp-surface-3: #24201C;
+  --lamp-line: rgba(244, 238, 228, 0.10);
+  --lamp-line-strong: rgba(244, 238, 228, 0.20);
+  --lamp-text: #F4EEE4;
+  --lamp-text-2: #B9B0A2;
+  --lamp-text-3: #8A8276;
+  --lamp-ember: #E0673C;
+  --lamp-ember-hi: #F09470;
+  --lamp-ember-wash: rgba(224, 103, 60, 0.12);
+  --lamp-harmattan: #D1A85F;
+  --lamp-adire: #8FA2DC;
+  --lamp-sage: #8FB59A;
+  --lamp-hibiscus: #E0697B;
+
+  /* Map to shadcn tokens */
+  --background: #0B0A09;
+  --foreground: #F4EEE4;
+  --card: #12100E;
+  --card-foreground: #F4EEE4;
+  --popover: #1A1714;
+  --popover-foreground: #F4EEE4;
+  --primary: #F4EEE4;
+  --primary-foreground: #0B0A09;
+  --secondary: #24201C;
+  --secondary-foreground: #F4EEE4;
+  --muted: #1A1714;
+  --muted-foreground: #8A8276;
+  --accent: #24201C;
+  --accent-foreground: #F4EEE4;
+  --destructive: #C9475A;
+  --border: rgba(244, 238, 228, 0.10);
+  --input: rgba(244, 238, 228, 0.10);
+  --ring: #E0673C;
+  --radius: 0.625rem;
+}
+
+/* ——— Lamplight Light ("Paper") ——— */
+.light {
+  --lamp-bg: #F5F0E6;
+  --lamp-surface-1: #FBF8F2;
+  --lamp-surface-2: #EEE7DA;
+  --lamp-surface-3: #E4DCCC;
+  --lamp-line: rgba(26, 22, 19, 0.12);
+  --lamp-line-strong: rgba(26, 22, 19, 0.24);
+  --lamp-text: #1A1613;
+  --lamp-text-2: #5E574D;
+  --lamp-text-3: #6F675C;
+  --lamp-ember: #B8481F;
+  --lamp-ember-hi: #B8481F;
+  --lamp-ember-wash: rgba(184, 72, 31, 0.12);
+  --lamp-harmattan: #7A5C1A;
+  --lamp-adire: #34457A;
+  --lamp-sage: #3F6E52;
+  --lamp-hibiscus: #A3283B;
+
+  --background: #F5F0E6;
+  --foreground: #1A1613;
+  --card: #FBF8F2;
+  --card-foreground: #1A1613;
+  --popover: #EEE7DA;
+  --popover-foreground: #1A1613;
+  --primary: #1A1613;
+  --primary-foreground: #F5F0E6;
+  --secondary: #E4DCCC;
+  --secondary-foreground: #1A1613;
+  --muted: #EEE7DA;
+  --muted-foreground: #6F675C;
+  --accent: #E4DCCC;
+  --accent-foreground: #1A1613;
+  --destructive: #A3283B;
+  --border: rgba(26, 22, 19, 0.12);
+  --input: rgba(26, 22, 19, 0.12);
+  --ring: #B8481F;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-lamp-bg text-lamp-text antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* ——— Type Scale ——— */
+.text-display-xl {
+  font-family: var(--font-instrument-serif), 'Iowan Old Style', Georgia, serif;
+  font-weight: 400;
+  font-size: 64px;
+  line-height: 60px;
+  letter-spacing: -0.02em;
+}
+.text-display-l {
+  font-family: var(--font-instrument-serif), 'Iowan Old Style', Georgia, serif;
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 44px;
+  letter-spacing: -0.015em;
+}
+.text-display-m {
+  font-family: var(--font-instrument-serif), 'Iowan Old Style', Georgia, serif;
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 36px;
+  letter-spacing: -0.01em;
+}
+.text-quote {
+  font-family: var(--font-instrument-serif), 'Iowan Old Style', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 30px;
+  letter-spacing: 0;
+}
+.text-title {
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 26px;
+  letter-spacing: -0.005em;
+}
+.text-body {
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0;
+}
+.text-body-s {
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 21px;
+  letter-spacing: 0;
+}
+.text-button {
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: 0.005em;
+}
+.text-caption {
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.01em;
+}
+.text-label {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ——— Elevation ——— */
+.elevation-0 {
+  background-color: var(--lamp-bg);
+}
+.elevation-1 {
+  background-color: var(--lamp-surface-1);
+  box-shadow: inset 0 0 0 1px var(--lamp-line);
+}
+.elevation-2 {
+  background-color: var(--lamp-surface-2);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 0 0 1px var(--lamp-line);
+}
+.elevation-3 {
+  background-color: var(--lamp-surface-3);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5), inset 0 0 0 1px var(--lamp-line-strong);
+}
+
+/* ——— Glass ——— */
+.glass {
+  background: rgba(11, 10, 9, 0.42);
+  backdrop-filter: blur(24px) saturate(1.15);
+  -webkit-backdrop-filter: blur(24px) saturate(1.15);
+  border: 1px solid rgba(244, 238, 228, 0.14);
+}
+@supports not (backdrop-filter: blur(24px)) {
+  .glass {
+    background: rgba(18, 16, 14, 0.88);
+  }
+}
+
+/* ——— Lamp Wash Gradient ——— */
+.lamp-wash {
+  background: radial-gradient(120% 80% at 50% -10%, rgba(224, 103, 60, 0.14), transparent 60%);
+}
+
+/* ——— Photo Scrim ——— */
+.photo-scrim {
+  background: linear-gradient(180deg, rgba(11, 10, 9, 0) 38%, rgba(11, 10, 9, 0.55) 62%, rgba(11, 10, 9, 0.92) 100%);
+}
+
+/* ——— Grain Overlay ——— */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.04;
+}
+
+/* ——— Hairline ——— */
+.hairline {
+  height: 1px;
+  background-color: var(--lamp-line);
+}
+.hairline-strong {
+  height: 1px;
+  background-color: var(--lamp-line-strong);
+}
+
+/* ——— Focus Ring ——— */
+:focus-visible {
+  outline: 2px solid var(--lamp-text);
+  outline-offset: 2px;
+}
+
+/* ——— Responsive Type Scale ——— */
+@media (min-width: 768px) {
+  .text-display-xl { font-size: 80px; line-height: 76px; }
+  .text-display-l { font-size: 55px; line-height: 55px; }
+  .text-display-m { font-size: 40px; line-height: 44px; }
+}
+
+/* ——— Scrollbar styling ——— */
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}

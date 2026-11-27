@@ -1,11 +1,11 @@
 {
-  "name": "Refine",
-  "short_name": "Refine",
-  "description": "Refine application",
+  "name": "InWords",
+  "short_name": "InWords",
+  "description": "Say who you are. Say who you're looking for.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#000000",
+  "background_color": "#0B0A09",
+  "theme_color": "#0B0A09",
   "icons": [
     {
       "src": "/icons/icon-192x192.png",

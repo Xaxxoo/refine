@@ -10,6 +10,9 @@ const withPWA = withPWAInit({
 
 const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(__dirname, "../../"),
+  images: {
+    unoptimized: true,
+  },
 };
 
 export default withPWA(nextConfig);
