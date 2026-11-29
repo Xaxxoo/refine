@@ -36,3 +36,16 @@ RESEND_API_KEY=your-resend-key
 FRONTEND_URL=http://localhost:3000
 ```
 
+## Project Structure
+
+```
+apps/
+  api/      # NestJS backend
+  web/      # Next.js PWA frontend
+design/     # UI design assets and moodboards
+```
+
+## License
+
+MIT
+
