@@ -7,6 +7,9 @@ All notable changes to this project will be documented in this file.
 ### Changed
 - Improve README project description
 
+### Documentation
+- Add comprehensive README with tech stack, setup guide, env vars, and project structure
+
 ### Security
 - Restrict CORS to configured frontend origins only
 
