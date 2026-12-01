@@ -6,7 +6,7 @@ import { useCalm } from "@/lib/use-calm";
 
 export function PageTransition({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { isCalm, spring, dur } = useCalm();
+  const { isCalm, dur } = useCalm();
 
   return (
     <AnimatePresence mode="popLayout">
