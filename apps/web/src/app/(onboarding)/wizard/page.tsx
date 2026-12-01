@@ -38,6 +38,50 @@ const prompts: WizardPrompt[] = [
     ],
     multi: true,
   },
+  {
+    question: "What is your faith?",
+    options: [
+      "Christianity",
+      "Islam",
+      "Traditional",
+      "Spiritual",
+      "Atheist",
+      "Other",
+    ],
+  },
+  {
+    question: "What is your highest education?",
+    options: [
+      "Secondary school",
+      "Diploma/HND",
+      "Bachelor's degree",
+      "Master's degree",
+      "Doctorate",
+      "Other",
+    ],
+  },
+  {
+    question: "Do you smoke?",
+    options: ["Never", "Occasionally", "Regularly"],
+  },
+  {
+    question: "Do you drink?",
+    options: ["Never", "Socially", "Regularly"],
+  },
+  {
+    question: "Do you have or want children?",
+    options: [
+      "I don't have children",
+      "I have children",
+      "I want children",
+      "I don't want children",
+      "Open to children",
+    ],
+  },
+  {
+    question: "Who are you looking to meet?",
+    options: ["Men", "Women", "Everyone"],
+  },
 ];
 
 const stepVariants = {
@@ -103,10 +147,51 @@ export default function WizardPage() {
   }, [step]);
 
   const handleFinish = useCallback(() => {
-    // Flatten answers into interests
-    const allInterests = answers.flat();
-    store.setInterests(allInterests);
-    router.push("/photos");
+    // Steps 0-2: flatten into interests
+    const interestAnswers = answers.slice(0, 3).flat();
+    store.setInterests(interestAnswers);
+
+    // Step 3: religion
+    if (answers[3]?.[0]) store.setReligion(answers[3][0]);
+
+    // Step 4: education
+    if (answers[4]?.[0]) store.setEducation(answers[4][0]);
+
+    // Step 5: smoking
+    const smokingMap: Record<string, string> = {
+      Never: "never",
+      Occasionally: "occasionally",
+      Regularly: "regularly",
+    };
+    if (answers[5]?.[0]) store.setSmoking(smokingMap[answers[5][0]] ?? answers[5][0]);
+
+    // Step 6: drinking
+    const drinkingMap: Record<string, string> = {
+      Never: "never",
+      Socially: "socially",
+      Regularly: "regularly",
+    };
+    if (answers[6]?.[0]) store.setDrinking(drinkingMap[answers[6][0]] ?? answers[6][0]);
+
+    // Step 7: children
+    const childrenMap: Record<string, string> = {
+      "I don't have children": "none",
+      "I have children": "have_children",
+      "I want children": "want_children",
+      "I don't want children": "dont_want",
+      "Open to children": "open_to_children",
+    };
+    if (answers[7]?.[0]) store.setChildren(childrenMap[answers[7][0]] ?? answers[7][0]);
+
+    // Step 8: preferred dating genders
+    const genderMap: Record<string, string[]> = {
+      Men: ["male"],
+      Women: ["female"],
+      Everyone: ["male", "female", "non-binary"],
+    };
+    if (answers[8]?.[0]) store.setPreferredDatingGenders(genderMap[answers[8][0]] ?? []);
+
+    router.push("/location");
   }, [answers, store, router]);
 
   const variants = isCalm ? calmVariants : stepVariants;
