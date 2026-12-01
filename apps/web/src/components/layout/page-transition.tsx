@@ -9,7 +9,7 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
   const { isCalm, spring, dur } = useCalm();
 
   return (
-    <AnimatePresence mode="wait">
+    <AnimatePresence mode="popLayout">
       <motion.div
         key={pathname}
         initial={isCalm ? { opacity: 0 } : { opacity: 0, x: 24 }}
@@ -18,7 +18,7 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
         transition={
           isCalm
             ? { duration: dur.base }
-            : { ...spring.settle, opacity: { duration: 0.16 } }
+            : { duration: dur.quick, ease: [0.22, 1, 0.36, 1] }
         }
         className="min-h-screen"
       >
