@@ -223,6 +223,23 @@ export class MatchingService {
     const swipedIds = await this.swipesService.getSwipedUserIds(userId);
     const excludeIds = [...new Set([...blockedIds, ...swipedIds, userId])];
 
+    // Fetch the requesting user (needed for location + mutual scoring later)
+    const user = await this.usersRepository.findOneBy({ id: userId });
+    if (!user) {
+      return { candidates: [], total: 0 };
+    }
+
+    // Fetch user preferences for age/distance filters
+    const userPrefRows: {
+      min_age: number | null;
+      max_age: number | null;
+      max_distance_km: number | null;
+    }[] = await this.usersRepository.query(
+      `SELECT "min_age", "max_age", "max_distance_km" FROM "user_preferences" WHERE "user_id" = $1`,
+      [userId],
+    );
+    const userPrefRow = userPrefRows[0] ?? null;
+
     // Step 2: Semantic pre-filter with pgvector
     const briefEmbeddingRows: { brief_embedding: string }[] =
       await this.usersRepository.query(
@@ -235,8 +252,59 @@ export class MatchingService {
       return { candidates: [], total: 0 };
     }
 
+    // Build dynamic WHERE clause with filters
+    const params: any[] = [
+      pgvector.toSql(pgvector.fromSql(briefEmbedding)),
+      excludeIds,
+    ];
+    let paramIndex = 3;
+    const extraClauses: string[] = [];
+
+    // Age filter
+    if (userPrefRow?.min_age != null) {
+      extraClauses.push(
+        `AND (u."date_of_birth" IS NULL OR DATE_PART('year', AGE(u."date_of_birth")) >= $${paramIndex})`,
+      );
+      params.push(userPrefRow.min_age);
+      paramIndex++;
+    }
+    if (userPrefRow?.max_age != null) {
+      extraClauses.push(
+        `AND (u."date_of_birth" IS NULL OR DATE_PART('year', AGE(u."date_of_birth")) <= $${paramIndex})`,
+      );
+      params.push(userPrefRow.max_age);
+      paramIndex++;
+    }
+
+    // Gender preference filter
+    if (
+      user.preferredDatingGenders &&
+      user.preferredDatingGenders.length > 0
+    ) {
+      extraClauses.push(
+        `AND (u."gender" IS NULL OR u."gender" = ANY($${paramIndex}::text[]))`,
+      );
+      params.push(user.preferredDatingGenders);
+      paramIndex++;
+    }
+
+    // Distance filter
+    if (
+      user.latitude != null &&
+      user.longitude != null &&
+      userPrefRow?.max_distance_km != null
+    ) {
+      extraClauses.push(
+        `AND (u."latitude" IS NULL OR u."longitude" IS NULL OR earth_distance(ll_to_earth($${paramIndex}, $${paramIndex + 1}), ll_to_earth(u."latitude", u."longitude")) / 1000 <= $${paramIndex + 2})`,
+      );
+      params.push(user.latitude, user.longitude, userPrefRow.max_distance_km);
+      paramIndex += 3;
+    }
+
     // Query candidates using cosine similarity on profile_embedding
     const preFilterLimit = 200;
+    params.push(preFilterLimit);
+
     const candidateRows: {
       id: string;
       username: string;
@@ -272,13 +340,10 @@ export class MatchingService {
       WHERE u."is_active" = true
         AND u."id" != ALL($2::uuid[])
         AND u."profile_embedding" IS NOT NULL
+        ${extraClauses.join("\n        ")}
       ORDER BY u."profile_embedding" <=> $1
-      LIMIT $3`,
-      [
-        pgvector.toSql(pgvector.fromSql(briefEmbedding)),
-        excludeIds,
-        preFilterLimit,
-      ],
+      LIMIT $${paramIndex}`,
+      params,
     );
 
     // Step 3: Structured scoring
@@ -298,11 +363,6 @@ export class MatchingService {
 
     // Step 4: For top candidates, compute mutual scoring
     // Get each candidate's active preferences and score user against them
-    const user = await this.usersRepository.findOneBy({ id: userId });
-    if (!user) {
-      return { candidates: [], total: 0 };
-    }
-
     const userAsCandidate = {
       religion: user.religion,
       relationship_intention: user.relationshipIntention,
