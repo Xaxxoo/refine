@@ -10,6 +10,14 @@ interface OnboardingState {
   photos: string[];
   briefText: string;
   completed: boolean;
+  religion: string;
+  education: string;
+  smoking: string;
+  drinking: string;
+  children: string;
+  preferredDatingGenders: string[];
+  latitude: number | null;
+  longitude: number | null;
 
   setStep: (step: number) => void;
   nextStep: () => void;
@@ -23,6 +31,14 @@ interface OnboardingState {
   removePhoto: (url: string) => void;
   setBriefText: (text: string) => void;
   markCompleted: () => void;
+  setReligion: (religion: string) => void;
+  setEducation: (education: string) => void;
+  setSmoking: (smoking: string) => void;
+  setDrinking: (drinking: string) => void;
+  setChildren: (children: string) => void;
+  setPreferredDatingGenders: (genders: string[]) => void;
+  setLatitude: (latitude: number | null) => void;
+  setLongitude: (longitude: number | null) => void;
   reset: () => void;
 }
 
@@ -38,6 +54,14 @@ export const useOnboardingStore = create<OnboardingState>((set) => ({
   photos: [],
   briefText: "",
   completed: false,
+  religion: "",
+  education: "",
+  smoking: "",
+  drinking: "",
+  children: "",
+  preferredDatingGenders: [],
+  latitude: null,
+  longitude: null,
 
   setStep: (step) =>
     set({ currentStep: Math.max(0, Math.min(step, TOTAL_STEPS - 1)) }),
@@ -57,6 +81,15 @@ export const useOnboardingStore = create<OnboardingState>((set) => ({
     set((s) => ({ photos: s.photos.filter((p) => p !== url) })),
   setBriefText: (briefText) => set({ briefText }),
   markCompleted: () => set({ completed: true }),
+  setReligion: (religion) => set({ religion }),
+  setEducation: (education) => set({ education }),
+  setSmoking: (smoking) => set({ smoking }),
+  setDrinking: (drinking) => set({ drinking }),
+  setChildren: (children) => set({ children }),
+  setPreferredDatingGenders: (preferredDatingGenders) =>
+    set({ preferredDatingGenders }),
+  setLatitude: (latitude) => set({ latitude }),
+  setLongitude: (longitude) => set({ longitude }),
   reset: () =>
     set({
       currentStep: 0,
@@ -68,5 +101,13 @@ export const useOnboardingStore = create<OnboardingState>((set) => ({
       photos: [],
       briefText: "",
       completed: false,
+      religion: "",
+      education: "",
+      smoking: "",
+      drinking: "",
+      children: "",
+      preferredDatingGenders: [],
+      latitude: null,
+      longitude: null,
     }),
 }));
