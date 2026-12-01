@@ -162,7 +162,7 @@ export default function SignupPage() {
                 onChange={(e) => setFirstName(e.target.value)}
                 placeholder="First name"
                 autoFocus
-                className="w-full bg-transparent border-b border-lamp-line pb-3 text-title text-lamp-text placeholder:text-lamp-text-3 outline-none focus:border-lamp-ember transition-colors"
+                className="w-full px-5 py-3 rounded-full bg-lamp-surface-3 border border-lamp-line text-title text-lamp-text placeholder:text-lamp-text-3 outline-none focus:border-lamp-ember transition-colors"
               />
             </motion.div>
           )}
@@ -215,7 +215,7 @@ export default function SignupPage() {
                 We&rsquo;ll send a verification code.
               </p>
               <div className="flex gap-3 mb-4">
-                <span className="flex items-center px-3 py-2 rounded-input bg-lamp-surface-3 text-body text-lamp-text-2 border border-lamp-line">
+                <span className="flex items-center px-4 py-3 rounded-full bg-lamp-surface-3 text-body text-lamp-text-2 border border-lamp-line">
                   +234
                 </span>
                 <input
@@ -227,7 +227,7 @@ export default function SignupPage() {
                     setOtpVerified(false);
                   }}
                   placeholder="8012345678"
-                  className="flex-1 bg-transparent border-b border-lamp-line pb-3 text-title text-lamp-text placeholder:text-lamp-text-3 outline-none focus:border-lamp-ember transition-colors"
+                  className="flex-1 px-5 py-3 rounded-full bg-lamp-surface-3 border border-lamp-line text-title text-lamp-text placeholder:text-lamp-text-3 outline-none focus:border-lamp-ember transition-colors"
                 />
               </div>
 
@@ -252,7 +252,7 @@ export default function SignupPage() {
                     onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
                     placeholder="0000"
                     autoFocus
-                    className="w-32 bg-transparent border-b border-lamp-line pb-3 text-title text-lamp-text placeholder:text-lamp-text-3 outline-none focus:border-lamp-ember transition-colors tracking-[0.3em] text-center"
+                    className="w-32 px-5 py-3 rounded-full bg-lamp-surface-3 border border-lamp-line text-title text-lamp-text placeholder:text-lamp-text-3 outline-none focus:border-lamp-ember transition-colors tracking-[0.3em] text-center"
                   />
                   <button
                     onClick={handleVerifyOtp}
